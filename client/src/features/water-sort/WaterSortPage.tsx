@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { SmallButton } from '@/shared/components/SmallButton'
 import { Vial } from './components/Vial'
 import { createRandomBoard } from './createRandomBoard'
 import { vialCapacity, type Board } from './types'
@@ -7,8 +8,6 @@ import { liquidColors } from './utils/liquidColors'
 const vialSize = { width: 72, height: 210 }
 const undoLimit = 5
 const saveKey = 'angrypigs-water-sort'
-const buttonClass =
-    'border border-line-strong bg-surface px-3 py-1.5 text-sm enabled:hover:bg-surface-hover disabled:opacity-50'
 
 type Game = {
     start: Board
@@ -213,20 +212,16 @@ export function WaterSortPage() {
                 ))}
             </div>
             <div className="flex flex-wrap gap-2">
-                <button
-                    type="button"
-                    className={buttonClass}
+                <SmallButton
                     disabled={undosLeft === 0 || history.length === 0}
                     onClick={undoMove}
                 >
                     Undo ({undosLeft})
-                </button>
-                <button type="button" className={buttonClass} onClick={restartGame}>
-                    Restart
-                </button>
-                <button type="button" className={buttonClass} onClick={nextGame}>
+                </SmallButton>
+                <SmallButton onClick={restartGame}>Restart</SmallButton>
+                <SmallButton onClick={nextGame}>
                     {won ? 'Next game' : 'New puzzle'}
-                </button>
+                </SmallButton>
             </div>
             {won && <p role="status">Puzzle solved!</p>}
         </div>

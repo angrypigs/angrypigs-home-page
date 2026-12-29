@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import { DisplayBox } from './DisplayBox'
 
 type LinkCardProps = {
     description: string
@@ -7,21 +8,27 @@ type LinkCardProps = {
     external?: boolean
 }
 
-const linkClassName = 'w-fit text-accent underline underline-offset-2'
+const linkClassName = 'block h-full rounded-lg text-accent'
 
-export function LinkCard({ description, external = false, href, title }: LinkCardProps) {
+export function LinkCard({
+    description,
+    external = false,
+    href,
+    title,
+}: LinkCardProps) {
+    const box = <DisplayBox title={title} description={description} />
+
     return (
-        <li className="grid gap-1 py-2.5 sm:grid-cols-[7rem_1fr] sm:items-baseline sm:gap-4">
+        <li className="min-w-0">
             {external ? (
                 <a href={href} className={linkClassName}>
-                    {title}
+                    {box}
                 </a>
             ) : (
                 <Link to={href} className={linkClassName}>
-                    {title}
+                    {box}
                 </Link>
             )}
-            <p className="text-sm text-copy-muted">{description}</p>
         </li>
     )
 }

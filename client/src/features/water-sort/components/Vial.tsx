@@ -26,7 +26,14 @@ function createVialPath(width: number, height: number, closed = false) {
     ].join(' ')
 }
 
-export function Vial({ id, width, height, fill, onClick, selected }: VialProps) {
+export function Vial({
+    id,
+    width,
+    height,
+    fill,
+    onClick,
+    selected,
+}: VialProps) {
     const clipId = 'vial-' + useId().replaceAll(':', '')
     const layerHeight = (height - vialInset * 2) / vialCapacity
 
@@ -35,7 +42,10 @@ export function Vial({ id, width, height, fill, onClick, selected }: VialProps) 
             className="h-auto w-full max-w-24"
             viewBox={`${-width / 2 - 12} -24 ${width + 24} ${height + 36}`}
         >
-            <g transform={selected ? 'translate(0 -15)' : undefined} onClick={() => onClick(id)}>
+            <g
+                transform={selected ? 'translate(0 -25)' : undefined}
+                onClick={() => onClick(id)}
+            >
                 <defs>
                     <clipPath id={clipId}>
                         <path d={createVialPath(width, height, true)} />
@@ -49,14 +59,19 @@ export function Vial({ id, width, height, fill, onClick, selected }: VialProps) 
                             height={layerHeight}
                             width={width - vialInset * 2}
                             x={-width / 2 + vialInset}
-                            y={height - vialInset - (index + 1) * layerHeight + index}
+                            y={
+                                height -
+                                vialInset -
+                                (index + 1) * layerHeight +
+                                index
+                            }
                         />
                     ))}
                 </g>
                 <path
                     d={createVialPath(width, height)}
                     fill="rgb(255 255 255 / 0.025)"
-                    stroke={selected ? 'rgb(150, 150, 150)' : 'currentColor'}
+                    stroke={'currentColor'}
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     strokeWidth="5"

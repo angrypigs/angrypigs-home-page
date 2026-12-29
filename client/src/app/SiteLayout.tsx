@@ -2,9 +2,9 @@ import { NavLink, Outlet } from 'react-router'
 import { ShaderBackground } from './ShaderBackground'
 
 const navigation = [
-    { label: 'Home', to: '/', end: true },
-    { label: 'Music', to: '/music', end: true },
-    { label: 'Games', to: '/games', end: false },
+    { label: 'home.', to: '/', end: true },
+    { label: 'music.', to: '/music', end: true },
+    { label: 'games.', to: '/games', end: false },
 ]
 
 export function SiteLayout() {
@@ -18,8 +18,9 @@ export function SiteLayout() {
                 Skip to content
             </a>
 
-            <div className="mx-auto flex min-h-dvh max-w-6xl flex-col px-4 sm:px-7">
-                <header className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-b border-line py-4">
+            <div className="mx-auto flex min-h-dvh max-w-4xl flex-col px-4 sm:px-7">
+                <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-4">
+                    <p>angrypigs.net</p>
                     <nav aria-label="Main navigation">
                         <ul className="flex gap-5 text-sm">
                             {navigation.map((item) => (
@@ -28,9 +29,11 @@ export function SiteLayout() {
                                         to={item.to}
                                         end={item.end}
                                         className={({ isActive }) =>
-                                            isActive
-                                                ? 'text-copy underline underline-offset-4'
-                                                : 'text-accent hover:underline'
+                                            `text-base font-bold ${
+                                                isActive
+                                                    ? 'text-copy'
+                                                    : 'text-accent'
+                                            }`
                                         }
                                     >
                                         {item.label}

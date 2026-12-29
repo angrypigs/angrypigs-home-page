@@ -8,6 +8,6 @@ export const games: Game[] = [
     {
         slug: 'water-sort-puzzle',
         title: 'Water Sort Puzzle',
-        description: 'Sorting colorful liquids in vials',
+        description: 'Sorting liquids puzzle game',
     },
 ]

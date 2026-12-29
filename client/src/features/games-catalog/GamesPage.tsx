@@ -1,22 +1,19 @@
-import { PageHeading } from '@/shared/components/PageHeading'
 import { GameCard } from './components/GameCard'
 import { games } from './games'
 
 export function GamesPage() {
     return (
         <div className="flex max-w-2xl flex-col gap-6">
-            <PageHeading description="Small logic games and interactive experiments.">
-                Games
-            </PageHeading>
+            <h1 className="text-2xl font-bold sm:text-3xl">games.</h1>
 
-            <section
+            <ul
                 aria-label="Available games"
-                className="divide-y divide-line border-y border-line"
+                className="grid gap-4 sm:grid-cols-3"
             >
                 {games.map((game) => (
                     <GameCard key={game.slug} game={game} />
                 ))}
-            </section>
+            </ul>
         </div>
     )
 }

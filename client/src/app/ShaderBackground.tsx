@@ -75,7 +75,6 @@ export function ShaderBackground() {
         gl.enableVertexAttribArray(0)
 
         const timeUniform = gl.getUniformLocation(program, 'uTime')
-        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
         let frameId = 0
         let lastFrame = 0
         let time = 0
@@ -109,7 +108,7 @@ export function ShaderBackground() {
 
         function updateAnimation() {
             cancelAnimationFrame(frameId)
-            if (document.hidden || reducedMotion.matches || gl.isContextLost()) return
+            if (document.hidden || gl.isContextLost()) return
             lastFrame = performance.now()
             frameId = requestAnimationFrame(frame)
         }
@@ -118,13 +117,11 @@ export function ShaderBackground() {
         updateAnimation()
         window.addEventListener('resize', resize)
         document.addEventListener('visibilitychange', updateAnimation)
-        reducedMotion.addEventListener('change', updateAnimation)
 
         return () => {
             cancelAnimationFrame(frameId)
             window.removeEventListener('resize', resize)
             document.removeEventListener('visibilitychange', updateAnimation)
-            reducedMotion.removeEventListener('change', updateAnimation)
             dispose()
         }
     }, [])
@@ -133,7 +130,7 @@ export function ShaderBackground() {
         <canvas
             ref={canvasRef}
             aria-hidden="true"
-            className="pointer-events-none fixed inset-0 -z-10 h-full w-full"
+            className="pointer-events-none fixed inset-0 z-0 h-full w-full"
         />
     )
 }

@@ -4,11 +4,8 @@
     "version": "0.0.0",
     "type": "module",
     "scripts": {
-        "predev": "node scripts/sync-youtube.mjs --optional",
         "dev": "vite",
-        "prebuild": "node scripts/sync-youtube.mjs --optional",
         "build": "tsc -b && vite build",
-        "sync:youtube": "node scripts/sync-youtube.mjs",
         "format": "prettier --write .",
         "format:check": "prettier --check .",
         "lint": "eslint .",

@@ -1,34 +1,27 @@
 import { Link } from 'react-router'
 
 type LinkCardProps = {
-  description: string
-  href: string
-  title: string
-  external?: boolean
+    description: string
+    href: string
+    title: string
+    external?: boolean
 }
 
-const cardClassName =
-  'block rounded-card border border-line bg-surface p-5 transition-transform duration-200 hover:scale-105 transition-colors duration-200 hover:border-line-strong hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent'
-
-const content = (title: string, description: string) => (
-  <>
-    <h3 className="font-semibold text-copy">{title}</h3>
-    <p className="mt-1 text-sm leading-6 text-copy-muted">{description}</p>
-  </>
-)
+const linkClassName = 'w-fit text-accent underline underline-offset-2'
 
 export function LinkCard({ description, external = false, href, title }: LinkCardProps) {
-  if (external) {
     return (
-      <a href={href} className={cardClassName}>
-        {content(title, description)}
-      </a>
+        <li className="grid gap-1 py-2.5 sm:grid-cols-[7rem_1fr] sm:items-baseline sm:gap-4">
+            {external ? (
+                <a href={href} className={linkClassName}>
+                    {title}
+                </a>
+            ) : (
+                <Link to={href} className={linkClassName}>
+                    {title}
+                </Link>
+            )}
+            <p className="text-sm text-copy-muted">{description}</p>
+        </li>
     )
-  }
-
-  return (
-    <Link to={href} className={cardClassName}>
-      {content(title, description)}
-    </Link>
-  )
 }

@@ -1,28 +1,10 @@
 import type { LiquidColor } from './utils/liquidColors'
 
-export type Point = {
-  x: number
-  y: number
-}
+export const vialCapacity = 4
 
-export type VialFill =
-  | readonly []
-  | readonly [LiquidColor]
-  | readonly [LiquidColor, LiquidColor]
-  | readonly [LiquidColor, LiquidColor, LiquidColor]
-  | readonly [LiquidColor, LiquidColor, LiquidColor, LiquidColor]
+export type Board = Record<string, readonly LiquidColor[]>
 
 export type VialData = {
-  id: string
-  width: number
-  height: number
-  fill: VialFill
-}
-
-export type PositionedVial = VialData & Point
-
-export type VialAction = 'lift' | 'rotate'
-
-export type VialHandle = {
-  play: (action: VialAction) => Promise<void>
+    id: string
+    fill: readonly LiquidColor[]
 }

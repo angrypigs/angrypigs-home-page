@@ -3,17 +3,20 @@ import { GameCard } from './components/GameCard'
 import { games } from './games'
 
 export function GamesPage() {
-  return (
-    <div className="flex flex-col gap-10">
-      <PageHeading description="Small logic games and interactive experiments. Some may be more connected than they first appear.">
-        Games
-      </PageHeading>
+    return (
+        <div className="flex max-w-2xl flex-col gap-6">
+            <PageHeading description="Small logic games and interactive experiments.">
+                Games
+            </PageHeading>
 
-      <section aria-label="Available games" className="grid gap-4 sm:grid-cols-2">
-        {games.map((game) => (
-          <GameCard key={game.slug} game={game} />
-        ))}
-      </section>
-    </div>
-  )
+            <section
+                aria-label="Available games"
+                className="divide-y divide-line border-y border-line"
+            >
+                {games.map((game) => (
+                    <GameCard key={game.slug} game={game} />
+                ))}
+            </section>
+        </div>
+    )
 }

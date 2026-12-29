@@ -1,58 +1,50 @@
 import { NavLink, Outlet } from 'react-router'
+import { ShaderBackground } from './ShaderBackground'
 
 const navigation = [
-  { label: 'Home', to: '/', end: true },
-  { label: 'Games', to: '/games', end: false },
+    { label: 'Home', to: '/', end: true },
+    { label: 'Music', to: '/music', end: true },
+    { label: 'Games', to: '/games', end: false },
 ]
 
 export function SiteLayout() {
-  return (
-    <div className="min-h-dvh bg-page text-copy">
-      <a
-        href="#main-content"
-        className="sr-only rounded-md bg-accent px-4 py-2 font-semibold text-zinc-950 focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50"
-      >
-        Skip to content
-      </a>
+    return (
+        <div className="isolate min-h-dvh text-copy">
+            <ShaderBackground />
+            <a
+                href="#main-content"
+                className="sr-only border border-line-strong bg-surface px-3 py-2 focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50"
+            >
+                Skip to content
+            </a>
 
-      <div className="mx-auto flex min-h-dvh max-w-3xl flex-col px-6">
-        <header className="flex items-center justify-between border-b border-line py-5">
-          <NavLink
-            to="/"
-            className="font-bold tracking-tight transition-colors hover:text-accent focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-          >
-            Angry Pigs
-          </NavLink>
+            <div className="mx-auto flex min-h-dvh max-w-6xl flex-col px-4 sm:px-7">
+                <header className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-b border-line py-4">
+                    <nav aria-label="Main navigation">
+                        <ul className="flex gap-5 text-sm">
+                            {navigation.map((item) => (
+                                <li key={item.to}>
+                                    <NavLink
+                                        to={item.to}
+                                        end={item.end}
+                                        className={({ isActive }) =>
+                                            isActive
+                                                ? 'text-copy underline underline-offset-4'
+                                                : 'text-accent hover:underline'
+                                        }
+                                    >
+                                        {item.label}
+                                    </NavLink>
+                                </li>
+                            ))}
+                        </ul>
+                    </nav>
+                </header>
 
-          <nav aria-label="Main navigation">
-            <ul className="flex gap-1">
-              {navigation.map((item) => (
-                <li key={item.to}>
-                  <NavLink
-                    to={item.to}
-                    end={item.end}
-                    className={({ isActive }) =>
-                      `rounded-md px-3 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
-                        isActive ? 'bg-surface-hover text-copy' : 'text-copy-muted hover:text-copy'
-                      }`
-                    }
-                  >
-                    {item.label}
-                  </NavLink>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </header>
-
-        <main id="main-content" className="flex-1 py-12 sm:py-16">
-          <Outlet />
-        </main>
-
-        <footer className="border-t border-line py-6 text-sm text-copy-faint">
-          © {new Date().getFullYear()} Angry Pigs
-        </footer>
-      </div>
-    </div>
-  )
+                <main id="main-content" className="flex-1 py-8 sm:py-10">
+                    <Outlet />
+                </main>
+            </div>
+        </div>
+    )
 }

@@ -1,153 +1,67 @@
-import {
-  useCallback,
-  useId,
-  useImperativeHandle,
-  useRef,
-  type KeyboardEvent,
-  type MouseEvent,
-  type Ref,
-} from 'react'
-import { motion, useAnimationControls } from 'motion/react'
-import type { PositionedVial, VialAction, VialHandle } from '../types'
+import { useId } from 'react'
+import { vialCapacity, type VialData } from '../types'
 import { liquidColors } from '../utils/liquidColors'
 
-type VialProps = PositionedVial & {
-  onClick?: (id: string) => void
-  ref?: Ref<VialHandle>
+const vialInset = 7
+
+type VialProps = VialData & {
+    width: number
+    height: number
+    onClick: (id: string) => void
+    selected: boolean
 }
 
-function createVialPath(vial: PositionedVial, closed = false) {
-  const left = vial.x - vial.width / 2 + 5
-  const right = vial.x + vial.width / 2 - 5
-  const bottom = vial.y + vial.height - 5
-  const radius = vial.width / 2
-
-  return [
-    `M ${left} ${vial.y}`,
-    `V ${bottom - radius}`,
-    `Q ${left} ${bottom} ${vial.x} ${bottom}`,
-    `Q ${right} ${bottom} ${right} ${bottom - radius}`,
-    `V ${vial.y}`,
-    closed ? `H ${left} Z` : '',
-  ].join(' ')
+function createVialPath(width: number, height: number, closed = false) {
+    const left = -width / 2 + 5
+    const right = width / 2 - 5
+    const bottom = height - 5
+    const radius = width / 2
+    return [
+        'M ' + left + ' 0',
+        'V ' + (bottom - radius),
+        'Q ' + left + ' ' + bottom + ' 0 ' + bottom,
+        'Q ' + right + ' ' + bottom + ' ' + right + ' ' + (bottom - radius),
+        'V 0',
+        closed ? 'H ' + left + ' Z' : '',
+    ].join(' ')
 }
 
-export function Vial({ onClick, ref, ...vial }: VialProps) {
-  const controls = useAnimationControls()
-  // Kolejka należy do fiolki, nie do gry. Kolejne wywołania play() czekają na poprzednie.
-  const animationQueue = useRef<Promise<void>>(Promise.resolve())
-  const clipId = `vial-${useId().replaceAll(':', '')}`
-  const inset = 7
-  const innerWidth = vial.width - inset * 2
-  const innerBottom = vial.y + vial.height - inset
-  const layerHeight = (vial.height - inset * 2) / 4
+export function Vial({ id, width, height, fill, onClick, selected }: VialProps) {
+    const clipId = 'vial-' + useId().replaceAll(':', '')
+    const layerHeight = (height - vialInset * 2) / vialCapacity
 
-  // Animacje są uruchamiane po jednej, nigdy równocześnie.
-  const runAnimation = useCallback(
-    (action: VialAction): Promise<void> => {
-      switch (action) {
-        case 'lift':
-          return controls.start({
-            y: [0, -35, 0],
-            rotate: 0,
-            transition: {
-              duration: 0.8,
-              ease: 'easeInOut',
-              times: [0, 0.5, 1],
-            },
-          })
-
-        case 'rotate':
-          return controls.start({
-            y: 0,
-            rotate: [0, 65, 0],
-            transition: {
-              duration: 1.4,
-              ease: 'easeInOut',
-              times: [0, 0.5, 1],
-            },
-          })
-      }
-    },
-    [controls],
-  )
-
-  useImperativeHandle(
-    ref,
-    () => ({
-      play(action: VialAction) {
-        // Nie uruchamiamy animacji od razu: dokładamy ją za poprzednią.
-        const next = animationQueue.current.then(() => runAnimation(action))
-
-        // Błąd jednej animacji nie może zatrzymać całej kolejki.
-        animationQueue.current = next.catch(() => {})
-
-        // Wywołujący może użyć await, by zaczekać na SWOJĄ animację.
-        return next
-      },
-    }),
-    [runAnimation],
-  )
-
-  function handleClick() {
-    onClick?.(vial.id)
-  }
-
-  function handleKeyDown(event: KeyboardEvent<SVGGElement>) {
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault()
-      handleClick()
-    }
-  }
-
-  function handleMouseDown(event: MouseEvent<SVGGElement>) {
-    event.preventDefault()
-  }
-
-  return (
-    <>
-      <defs>
-        <clipPath id={clipId} clipPathUnits="userSpaceOnUse">
-          <path d={createVialPath(vial, true)} />
-        </clipPath>
-      </defs>
-
-      <motion.g
-        animate={controls}
-        aria-label={`Fiolka ${vial.id}`}
-        initial={{ rotate: 0, y: 0 }}
-        onClick={handleClick}
-        onKeyDown={handleKeyDown}
-        onMouseDown={handleMouseDown}
-        role="button"
-        style={{
-          cursor: 'pointer',
-          transformBox: 'fill-box',
-          transformOrigin: 'center',
-        }}
-        tabIndex={0}
-      >
-        <g clipPath={`url(#${clipId})`}>
-          {vial.fill.map((color, index) => (
-            <rect
-              fill={liquidColors[color]}
-              height={layerHeight + 1}
-              key={`${index}-${color}`}
-              width={innerWidth}
-              x={vial.x - innerWidth / 2}
-              y={innerBottom - (index + 1) * layerHeight}
-            />
-          ))}
-        </g>
-        <path
-          d={createVialPath(vial)}
-          fill="rgb(255 255 255 / 0.025)"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="5"
-        />
-      </motion.g>
-    </>
-  )
+    return (
+        <svg
+            className="h-auto w-full max-w-24"
+            viewBox={`${-width / 2 - 12} -24 ${width + 24} ${height + 36}`}
+        >
+            <g transform={selected ? 'translate(0 -15)' : undefined} onClick={() => onClick(id)}>
+                <defs>
+                    <clipPath id={clipId}>
+                        <path d={createVialPath(width, height, true)} />
+                    </clipPath>
+                </defs>
+                <g clipPath={`url(#${clipId})`}>
+                    {fill.map((color, index) => (
+                        <rect
+                            key={index}
+                            fill={liquidColors[color]}
+                            height={layerHeight}
+                            width={width - vialInset * 2}
+                            x={-width / 2 + vialInset}
+                            y={height - vialInset - (index + 1) * layerHeight + index}
+                        />
+                    ))}
+                </g>
+                <path
+                    d={createVialPath(width, height)}
+                    fill="rgb(255 255 255 / 0.025)"
+                    stroke={selected ? 'rgb(150, 150, 150)' : 'currentColor'}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="5"
+                />
+            </g>
+        </svg>
+    )
 }
